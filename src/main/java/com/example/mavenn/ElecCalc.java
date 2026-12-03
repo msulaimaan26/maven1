@@ -56,7 +56,7 @@ public class ElecCalc {
         System.out.println("=== Electricity Bill Calculator ===");
         System.out.print("Enter electricity units consumed: ");
 
-        if (scanner.hasNextDouble()) {
+         else if (scanner.hasNextDouble()) {
             double units = scanner.nextDouble();
             try {
                 double totalBill = calculator.calculateBill(units);
