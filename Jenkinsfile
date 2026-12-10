@@ -2,8 +2,11 @@ pipeline {
     agent any
 
     environment {
+        JAVA_HOME    = 'C:\\Program Files\\Java\\jdk-21'
+        M2_HOME      = 'C:\\ProgramData\\chocolatey\\lib\\maven\\apache-maven-3.10.2'
+        PATH         = "${M2_HOME}\\bin;${JAVA_HOME}\\bin;${env.PATH}"
         DOCKER_IMAGE = "sulaimaan18/jenkins-docker"
-        IMAGE_TAG = "build-${BUILD_NUMBER}"
+        IMAGE_TAG    = "build-${BUILD_NUMBER}"
     }
 
     stages {
@@ -24,16 +27,13 @@ pipeline {
         stage('Docker Image Build') {
             steps {
                 echo 'Building Docker image...'
-                bat 'docker build -t sulaimaan18/jenkins-docker:build-%BUILD_NUMBER% .'
+                bat 'docker build -t %DOCKER_IMAGE%:%IMAGE_TAG% .'
             }
         }
 
         stage('Docker Image Tagging') {
             steps {
-                bat '''
-                    docker tag %DOCKER_IMAGE%:%IMAGE_TAG% ^
-                        %DOCKER_IMAGE%:latest
-                '''
+                bat 'docker tag %DOCKER_IMAGE%:%IMAGE_TAG% %DOCKER_IMAGE%:latest'
             }
         }
 
