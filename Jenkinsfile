@@ -4,7 +4,8 @@ pipeline {
     environment {
         JAVA_HOME    = 'C:\\Program Files\\Java\\jdk-21'
         M2_HOME      = 'C:\\ProgramData\\chocolatey\\lib\\maven\\apache-maven-3.10.2'
-        PATH         = "${M2_HOME}\\bin;${JAVA_HOME}\\bin;${env.PATH}"
+        DOCKER_HOME  = 'C:\\Program Files\\Docker\\Docker\\resources\\bin'
+        PATH         = "${M2_HOME}\\bin;${JAVA_HOME}\\bin;${DOCKER_HOME};${env.PATH}"
         DOCKER_IMAGE = "sulaimaan18/jenkins-docker"
         IMAGE_TAG    = "build-${BUILD_NUMBER}"
     }
